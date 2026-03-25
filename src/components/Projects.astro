@@ -1,0 +1,40 @@
+---
+import { PROJECTS } from "../data/data";
+---
+
+<div class="min-h-screen pt-[100px]">
+  <div class="max-w-[1200px] mx-auto px-12 max-md:px-5">
+
+    <div class="section-label inline-flex items-center gap-2.5 font-mono text-xs text-accent uppercase tracking-[0.15em] mb-5 fade-in">
+      Projects
+    </div>
+
+    <h2 class="font-display text-[clamp(40px,6vw,64px)] leading-[1.1] tracking-[-0.025em] mb-14 fade-in fade-in-d1">
+      Selected work
+    </h2>
+
+    <div class="grid grid-cols-2 gap-6 max-[900px]:grid-cols-1">
+      {PROJECTS.map((p, i) => (
+        <a href={`/projects/${p.slug}`} class={`project-card bg-card border border-border rounded-2xl p-3 sm:p-9 transition-all duration-[350ms] cursor-pointer relative overflow-hidden no-underline text-text block hover:border-border-light hover:-translate-y-1 hover:bg-card-hover fade-in fade-in-d${Math.min(i + 2, 5)}`}>
+          <div class="flex justify-between items-start mb-5">
+            <span class="font-mono text-xs text-accent uppercase tracking-[0.12em] bg-[var(--accent-dim)] px-3 py-1.5 rounded-md">
+              {p.category}
+            </span>
+            <div class="text-right">
+              <div class="font-display text-lg sm:text-2xl text-accent leading-none">{p.metric}</div>
+              <div class="text-xs text-dim mt-0.5">{p.metricLabel}</div>
+            </div>
+          </div>
+          <h3 class="font-display text-2xl leading-[1.25] mb-3 tracking-[-0.01em]">{p.title}</h3>
+          <p class="text-sm leading-[1.65] text-muted font-light mb-5">{p.description}</p>
+          <div class="flex flex-wrap gap-2">
+            {p.tags.map((t) => (
+              <span class="text-xs text-dim px-2.5 py-1 border border-border rounded-md font-mono">{t}</span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+
+  </div>
+</div>

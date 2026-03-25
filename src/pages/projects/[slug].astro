@@ -1,0 +1,126 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PROJECTS } from "../../data/data";
+
+export function getStaticPaths() {
+  return PROJECTS.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const project = PROJECTS.find((p) => p.slug === slug);
+
+if (!project) return Astro.redirect("/404");
+---
+
+<BaseLayout
+  title={`${project.title} — Sandeep Jerome Alfred`}
+  currentPath="/projects"
+>
+  <div class="min-h-screen pt-[100px]">
+    <div class="max-w-[860px] mx-auto px-12 max-md:px-5 pb-24">
+
+      <!-- Back link -->
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 text-sm text-dim font-mono no-underline transition-colors duration-200 hover:text-accent mt-2 mb-12 group"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="transition-transform duration-200 group-hover:-translate-x-0.5"
+        >
+          <path d="M19 12H5M12 5l-7 7 7 7" />
+        </svg>
+        All Projects
+      </a>
+
+      <!-- Header -->
+      <div class="mb-12">
+        <div class="flex items-center gap-3 mb-6 flex-wrap">
+          <span class="font-mono text-[11px] text-accent uppercase tracking-[0.12em] bg-[var(--accent-dim)] px-3 py-1.5 rounded-md">
+            {project.category}
+          </span>
+          <span class="text-dim text-sm font-mono">·</span>
+          <span class="font-mono text-sm text-dim">{project.metricLabel}: <span class="text-accent">{project.metric}</span></span>
+        </div>
+
+        <h1 class="font-display text-[clamp(36px,6vw,64px)] leading-[1.05] tracking-[-0.025em] mb-6">
+          {project.title}
+        </h1>
+
+        <p class="text-lg text-muted leading-[1.7] font-light max-w-[640px]">
+          {project.overview}
+        </p>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-border mb-12"></div>
+
+      <!-- Tags -->
+      <div class="mb-12">
+        <div class="text-xs text-dim font-mono uppercase tracking-[0.1em] mb-4">Tech Stack</div>
+        <div class="flex flex-wrap gap-2">
+          {project.tags.map((t) => (
+            <span class="text-sm text-muted px-3 py-1.5 border border-border rounded-lg font-mono bg-card">
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Highlights -->
+      <div>
+        <div class="text-xs text-dim font-mono uppercase tracking-[0.1em] mb-6">Key Details</div>
+        <ul class="flex flex-col gap-6">
+          {project.highlights.map((h) => (
+            <li class="flex gap-4 items-start">
+              <span class="mt-[9px] shrink-0 w-1.5 h-1.5 rounded-full bg-accent opacity-60"></span>
+              <p class="text-base leading-[1.75] text-muted font-light">{h}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Footer nav -->
+      <div class="mt-16 pt-8 border-t border-border flex justify-between items-center flex-wrap gap-4">
+        {(() => {
+          const idx = PROJECTS.findIndex((p) => p.slug === slug);
+          const prev = PROJECTS[idx - 1];
+          const next = PROJECTS[idx + 1];
+          return (
+            <>
+              {prev ? (
+                <a
+                  href={`/projects/${prev.slug}`}
+                  class="group flex items-center gap-2 text-sm text-dim no-underline transition-colors duration-200 hover:text-accent"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform duration-200 group-hover:-translate-x-0.5">
+                    <path d="M19 12H5M12 5l-7 7 7 7" />
+                  </svg>
+                  <span class="font-mono text-xs">{prev.title}</span>
+                </a>
+              ) : <span />}
+
+              {next ? (
+                <a
+                  href={`/projects/${next.slug}`}
+                  class="group flex items-center gap-2 text-sm text-dim no-underline transition-colors duration-200 hover:text-accent ml-auto"
+                >
+                  <span class="font-mono text-xs">{next.title}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform duration-200 group-hover:translate-x-0.5">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              ) : <span />}
+            </>
+          );
+        })()}
+      </div>
+
+    </div>
+  </div>
+</BaseLayout>

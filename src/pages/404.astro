@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="404 — Page Not Found" currentPath="">
+  <div class="min-h-screen flex flex-col items-center justify-center text-center">
+    <div class="font-display text-[clamp(100px,20vw,220px)] text-accent leading-none opacity-[0.15] fade-in">
+      404
+    </div>
+    <h2 class="font-display text-[32px] -mt-5 mb-5 fade-in fade-in-d1">Page not found</h2>
+    <p class="text-muted mb-10 fade-in fade-in-d2">The pipeline you're looking for doesn't exist.</p>
+    <a
+      href="/"
+      class="px-8 py-[14px] rounded-xl text-[15px] font-medium text-bg bg-accent no-underline inline-block transition-all duration-[250ms] tracking-[0.01em] hover:-translate-y-0.5 hover:shadow-[0_8px_32px_var(--accent-glow)] fade-in fade-in-d3"
+    >
+      Back to Home
+    </a>
+  </div>
+</BaseLayout>

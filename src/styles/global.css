@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0A0A0B;
+  --bg-card: #111113;
+  --bg-card-hover: #18181B;
+  --surface: #1C1C1F;
+  --border: #2A2A2E;
+  --border-light: #3A3A3E;
+  --text: #E8E8EC;
+  --text-muted: #c0c0d3;
+  --text-dim: #9c9caa;
+  --accent: #C8FF00;
+  --accent-dim: rgba(200,255,0,0.08);
+  --accent-glow: rgba(200,255,0,0.15);
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+
+/* ── Section label decorator line ── */
+.section-label::before {
+  content: ''; width: 32px; height: 1px; background: var(--accent); opacity: 0.5;
+}
+
+/* ── Experience highlight bullet ── */
+.exp-highlight::before {
+  content: ''; position: absolute; left: 0; top: 10px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); opacity: 0.5;
+}
+
+/* ── Project card top shine on hover ── */
+.project-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.project-card:hover::before { opacity: 1; }
+
+/* ── Animations ── */
+.fade-in { opacity: 0; transform: translateY(24px); animation: fadeInUp 0.7s ease forwards; }
+.fade-in-d1 { animation-delay: 0.1s; }
+.fade-in-d2 { animation-delay: 0.2s; }
+.fade-in-d3 { animation-delay: 0.35s; }
+.fade-in-d4 { animation-delay: 0.5s; }
+.fade-in-d5 { animation-delay: 0.65s; }
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes floatUp {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* ── Grain overlay ── */
+.grain {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;
+  z-index: 1000; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat; background-size: 128px;
+}
+
+/* ── Glow blob ── */
+.glow-blob {
+  position: fixed; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,255,0,0.04), transparent 70%);
+  pointer-events: none; z-index: 0; top: -200px; right: -200px;
+  filter: blur(80px);
+}
